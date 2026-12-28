@@ -31,7 +31,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./web/dist
+          path: ./sen-3d-resume-main/web/dist
 
   deploy:
     environment:
