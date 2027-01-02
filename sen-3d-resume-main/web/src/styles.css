@@ -1531,3 +1531,10 @@ canvas {
     font-size: 11.5px;
   }
 }
+.wk-scroll-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.wk-scroll-hide::-webkit-scrollbar {
+  display: none;
+}

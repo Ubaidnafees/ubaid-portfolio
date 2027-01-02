@@ -50,27 +50,27 @@ export const WORKS: Record<'en', WorksLang> = {
     phButtonLabel: 'Link button',
     countLabel: (n) => `${n} works`,
     sections: [
-    {
-  id: 'gaming',
-  no: '01',
-  title: 'Gaming',
-  tagline: 'Gameplay & highlight edits',
-  items: [
-    { name: 'I Experienced a REAL JINN Incident', link: 'https://www.youtube.com/watch?v=86CtBi69cBw' },
-    { name: 'Try Not to Crash or GET SHOCKED', link: 'https://www.youtube.com/watch?v=e4IrcVNBaGg' },
-  ],
-},
-     {
-  id: 'faceless',
-  no: '02',
-  title: 'Faceless',
-  tagline: 'Faceless channel edits',
-  items: [
-    { name: 'I Ranked Hazbin Hotel Fancomics By How Disturbing They Are', link: 'https://www.youtube.com/watch?v=LjOH2w3yQkU' },
-    { name: 'So This Is Why Every Sonic Character Wears Gloves', link: 'https://www.youtube.com/watch?v=MrZIv-Y1_-I' },
-    { name: 'How Old Is Every Sonic Character?!', link: 'https://www.youtube.com/watch?v=UHD7nuxMANA' },
-  ],
-},
+      {
+        id: 'gaming',
+        no: '01',
+        title: 'Gaming',
+        tagline: 'Gameplay & highlight edits',
+        items: [
+          { name: 'I Experienced a REAL JINN Incident', link: 'https://www.youtube.com/watch?v=86CtBi69cBw' },
+          { name: 'Try Not to Crash or GET SHOCKED', link: 'https://www.youtube.com/watch?v=e4IrcVNBaGg' },
+        ],
+      },
+      {
+        id: 'faceless',
+        no: '02',
+        title: 'Faceless',
+        tagline: 'Faceless channel edits',
+        items: [
+          { name: 'I Ranked Hazbin Hotel Fancomics By How Disturbing They Are', link: 'https://www.youtube.com/watch?v=LjOH2w3yQkU' },
+          { name: 'So This Is Why Every Sonic Character Wears Gloves', link: 'https://www.youtube.com/watch?v=MrZIv-Y1_-I' },
+          { name: 'How Old Is Every Sonic Character?!', link: 'https://www.youtube.com/watch?v=UHD7nuxMANA' },
+        ],
+      },
       {
         id: 'talking-head',
         no: '03',
@@ -79,18 +79,18 @@ export const WORKS: Record<'en', WorksLang> = {
         items: [],
       },
       {
-  id: 'contact',
-  no: '04',
-  title: 'Contact',
-  tagline: "Let's work together",
-  items: [
-    { name: 'Upwork', link: 'https://www.upwork.com/freelancers/~0172f4ff63082e3b5b?mp_source=share' },
-    { name: 'Email', link: 'mailto:ubaidnafees@gmail.com', copyValue: 'ubaidnafees@gmail.com' },
-    { name: 'WhatsApp', link: 'https://wa.me/923194961951', copyValue: '+92 319 4961951' },
-    { name: 'Instagram', link: 'https://www.instagram.com/the.ubaidraza/' },
-    { name: 'Twitter / X', link: 'https://x.com/UbaidRaza58' },
-  ],
-},
+        id: 'contact',
+        no: '04',
+        title: 'Contact',
+        tagline: "Let's work together",
+        items: [
+          { name: 'Upwork', link: 'https://www.upwork.com/freelancers/~0172f4ff63082e3b5b?mp_source=share' },
+          { name: 'Email', link: 'mailto:ubaidnafees@gmail.com', copyValue: 'ubaidnafees@gmail.com' },
+          { name: 'WhatsApp', link: 'https://wa.me/923194961951', copyValue: '+92 319 4961951' },
+          { name: 'Instagram', link: 'https://www.instagram.com/the.ubaidraza/' },
+          { name: 'Twitter / X', link: 'https://x.com/UbaidRaza58' },
+        ],
+      },
     ],
   },
 }

@@ -8,11 +8,114 @@ import { getWorkDoc } from '../data/workDocs'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-function getYouTubeEmbedUrl(url?: string): string | null {
+function getYouTubeId(url?: string): string | null {
   if (!url) return null
   const m =
     /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/.exec(url)
-  return m ? `https://www.youtube.com/embed/${m[1]}` : null
+  return m ? m[1] : null
+}
+
+function getYouTubeEmbedUrl(url?: string): string | null {
+  const id = getYouTubeId(url)
+  return id ? `https://www.youtube.com/embed/${id}` : null
+}
+
+function getYouTubeThumbnail(url?: string): string | null {
+  const id = getYouTubeId(url)
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null
+}
+
+function VideoThumbCard({ item, onOpen }: { item: WorkListItem; onOpen: (item: WorkListItem) => void }) {
+  const thumb = getYouTubeThumbnail(item.link)
+  return (
+    <button
+      className="wk-thumb-card"
+      onClick={() => onOpen(item)}
+      style={{
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '0.5em',
+  background: 'none',
+  border: 'none',
+  cursor: 'pointer',
+  padding: 0,
+  textAlign: 'left',
+  width: '100%',
+  maxWidth: '440px',
+}}
+    >
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          paddingBottom: '56.25%',
+          borderRadius: '12px',
+          overflow: 'hidden',
+          background: '#000',
+          border: '1px solid #dbd3b5',
+        }}
+      >
+        {thumb ? (
+          <img
+            src={thumb}
+            alt={item.name}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'rgba(255,255,255,0.5)',
+              fontSize: '0.75em',
+            }}
+          >
+            No preview
+          </div>
+        )}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              background: 'rgba(0,0,0,0.55)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <span style={{ fontSize: '0.8em', lineHeight: 1.3, color: '#dbd3b5', fontWeight: 500 }}>{item.name}</span>
+      {item.meta && (
+        <span style={{ fontSize: '0.72em', opacity: 0.6, color: '#dbd3b5' }}>{item.meta}</span>
+      )}
+    </button>
+  )
 }
 
 function WorkLine({
@@ -34,7 +137,7 @@ function WorkLine({
         setCopied(true)
         setTimeout(() => setCopied(false), 1800)
       } catch {
-        // clipboard failed silently; fall through to normal link behavior below
+        // clipboard failed silently
       }
       return
     }
@@ -121,6 +224,29 @@ function SectionWorks({
   onOpen: (item: WorkListItem) => void
 }) {
   const isContact = section.id === 'contact'
+
+  if (!isContact && section.items && section.items.length > 0) {
+    return (
+      <div className="wk-card-body">
+        <div
+          className="wk-scroll-hide"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1em',
+            maxHeight: '48vh',
+            overflowY: 'auto',
+            paddingRight: '0.5em',
+          }}
+        >
+          {section.items.map((it, i) => (
+            <VideoThumbCard key={i} item={it} onOpen={onOpen} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="wk-card-body">
       {section.items && (
@@ -208,7 +334,7 @@ function WorkDetail({
             }}
           >
             <iframe
-              src={embedUrl}
+              src={`${embedUrl}?autoplay=1`}
               title={title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
