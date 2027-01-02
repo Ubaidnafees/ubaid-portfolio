@@ -19,10 +19,18 @@ function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
+function UpworkIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+      <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06a2.705 2.705 0 1 1-.001 5.405zm0-7.405c-2.42 0-4.305 1.626-5.05 4.237-1.157-1.739-2.04-3.829-2.549-5.589H8.62v7.051c0 1.403-1.142 2.546-2.546 2.546-1.403 0-2.546-1.143-2.546-2.546V4.401H1.185v7.051c0 2.666 2.169 4.848 4.889 4.848 2.718 0 4.887-2.182 4.887-4.848v-1.18c.485 1.039 1.084 2.088 1.813 3.017l-1.548 7.277h2.372l1.123-5.29c.964.629 2.075 1.018 3.34 1.018 2.681 0 4.865-2.197 4.865-4.887 0-2.69-2.184-4.884-4.865-4.884z" />
+    </svg>
+  )
+}
+
 interface ResumeLink {
   label: string
   href: string
-  icon?: 'youtube' | 'instagram'
+  icon?: 'youtube' | 'instagram' | 'upwork'
 }
 
 interface ResumeEntry {
@@ -41,12 +49,25 @@ const RESUME: { title: string; entries: ResumeEntry[] } = {
       period: '2025 – Now',
       place: 'University of Sindh',
       role: 'B.S. in Software Engineering',
+      logo: { src: `${import.meta.env.BASE_URL}images/images.png`, alt: 'USIN' },
+    },
+    {
+      period: '2025 – Now',
+      place: 'Upwork',
+      role: 'Freelance Video Editor',
+      logo: { src: `${import.meta.env.BASE_URL}images/up.jpg`, alt: 'UP' },
+      points: [
+        'Started my freelance video editing career here',
+        '$4,000+ earned across completed projects',
+        'Consistently maintained Top Rated status',
+      ],
+      links: [{ label: 'Upwork Profile', href: 'https://www.upwork.com/freelancers/~0172f4ff63082e3b5b?mp_source=share', icon: 'upwork' }],
     },
     {
       period: '2024 – 2025',
       place: "America's Nostalgia",
       role: 'Video Editor',
-      logo: { src: `${import.meta.env.BASE_URL}images/americas-nostalgia.jpg`, alt: "America's Nostalgia" },
+      logo: { src: `${import.meta.env.BASE_URL}images/americas-nostalgia.jpg`, alt: "AN" },
       points: ['100+ videos edited', 'Handled full video production including audio generation'],
       links: [{ label: "America's Nostalgia", href: 'https://www.youtube.com/@America-Nostalgia', icon: 'youtube' }],
     },
@@ -54,25 +75,19 @@ const RESUME: { title: string; entries: ResumeEntry[] } = {
       period: '2025 – 2026',
       place: 'Wumbo',
       role: 'Video Editor',
-      logo: { src: `${import.meta.env.BASE_URL}images/wumbo.jpg`, alt: 'Wumbo' },
+      logo: { src: `${import.meta.env.BASE_URL}images/wumbo.png`, alt: 'WUM' },
       points: ['50+ videos edited'],
       links: [{ label: 'Wumbo', href: 'https://www.youtube.com/@Wumbo3/', icon: 'youtube' }],
     },
     {
       period: '2026 – Now',
       place: 'Gaming Content Creator',
-      points: ['Creating gaming content under my own channel'],
-      links: [
-        { label: 'Instagram', href: '#', icon: 'instagram' },
-        { label: 'YouTube', href: '#', icon: 'youtube' },
+      logo: { src: `${import.meta.env.BASE_URL}images/uba.png`, alt: 'PIC' },
+      points: [
+        'Creating gaming content under my own channel',
+        'Collaborated with gaming creator Shahveer Jafry on ShavGame channel content',
       ],
-    },
-    {
-      period: '2026',
-      place: 'Collaboration — ShavGame',
-      role: 'Video Editor',
-      points: ['Worked with gaming creator Shabbir Jafri on channel content'],
-      links: [{ label: 'ShavGame', href: 'https://www.youtube.com/@Shavgame', icon: 'youtube' }],
+      links: [ { label: 'Instagram', href: 'https://www.instagram.com/ubxplayz/', icon: 'instagram' }, { label: 'YouTube', href: 'https://www.youtube.com/@ubx-plays', icon: 'youtube' }, ],
     },
   ],
 }
@@ -89,9 +104,10 @@ const itemV = {
   show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
 }
 
-function LinkIcon({ icon }: { icon?: 'youtube' | 'instagram' }) {
+function LinkIcon({ icon }: { icon?: 'youtube' | 'instagram' | 'upwork' }) {
   if (icon === 'youtube') return <YouTubeIcon className="tl-link-icon" />
   if (icon === 'instagram') return <InstagramIcon className="tl-link-icon" />
+  if (icon === 'upwork') return <UpworkIcon className="tl-link-icon" />
   return null
 }
 

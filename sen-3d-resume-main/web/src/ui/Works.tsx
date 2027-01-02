@@ -8,11 +8,46 @@ import { getWorkDoc } from '../data/workDocs'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-function WorkLine({ item, onOpen }: { item: WorkListItem; onOpen: (item: WorkListItem) => void }) {
+function getYouTubeEmbedUrl(url?: string): string | null {
+  if (!url) return null
+  const m =
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/.exec(url)
+  return m ? `https://www.youtube.com/embed/${m[1]}` : null
+}
+
+function WorkLine({
+  item,
+  isContact,
+  onOpen,
+}: {
+  item: WorkListItem
+  isContact: boolean
+  onOpen: (item: WorkListItem) => void
+}) {
   const hasMeta = item.meta || (item.tags && item.tags.length)
+  const [copied, setCopied] = useState(false)
+
+  const handleClick = async () => {
+    if (isContact && item.copyValue) {
+      try {
+        await navigator.clipboard.writeText(item.copyValue)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 1800)
+      } catch {
+        // clipboard failed silently; fall through to normal link behavior below
+      }
+      return
+    }
+    if (isContact && item.link) {
+      window.open(item.link, '_blank', 'noopener,noreferrer')
+      return
+    }
+    onOpen(item)
+  }
+
   return (
-    <li className="wk-line">
-      <button className="wk-line-btn" onClick={() => onOpen(item)}>
+    <li className="wk-line" style={{ position: 'relative' }}>
+      <button className="wk-line-btn" onClick={handleClick}>
         <span className="wk-line-name">{item.name}</span>
         {hasMeta && (
           <span className="wk-line-meta">
@@ -26,6 +61,20 @@ function WorkLine({ item, onOpen }: { item: WorkListItem; onOpen: (item: WorkLis
           </span>
         )}
       </button>
+      {copied && (
+        <span
+          style={{
+            position: 'absolute',
+            right: 0,
+            top: '-1.6em',
+            fontSize: '0.75em',
+            opacity: 0.85,
+            color: '#dbd3b5',
+          }}
+        >
+          Copied! You can paste it anywhere.
+        </span>
+      )}
     </li>
   )
 }
@@ -71,12 +120,13 @@ function SectionWorks({
   data: WorksLang
   onOpen: (item: WorkListItem) => void
 }) {
+  const isContact = section.id === 'contact'
   return (
     <div className="wk-card-body">
       {section.items && (
         <ul className="wk-list">
           {section.items.map((it, i) => (
-            <WorkLine key={i} item={it} onOpen={onOpen} />
+            <WorkLine key={i} item={it} isContact={isContact} onOpen={onOpen} />
           ))}
         </ul>
       )}
@@ -87,7 +137,7 @@ function SectionWorks({
             <div className="wk-sub-head">{g.heading}</div>
             <ul className="wk-list">
               {g.items.map((it, i) => (
-                <WorkLine key={i} item={{ name: it }} onOpen={onOpen} />
+                <WorkLine key={i} item={{ name: it }} isContact={isContact} onOpen={onOpen} />
               ))}
             </ul>
           </div>
@@ -121,9 +171,10 @@ function WorkDetail({
   const doc = getWorkDoc(item.slug)
   const title = (doc && doc.title) || item.name
   const banner = doc && doc.banner
-  const link = doc ? doc.link || item.link : null
-  const tags = doc ? doc.tags || item.tags : null
-  const sub = doc ? [item.meta, doc.role].filter(Boolean).join('  ·  ') : ''
+  const link = doc ? doc.link || item.link : item.link
+  const tags = doc ? doc.tags || item.tags : item.tags
+  const sub = doc ? [item.meta, doc.role].filter(Boolean).join('  ·  ') : item.meta || ''
+  const embedUrl = getYouTubeEmbedUrl(link || undefined)
 
   return (
     <>
@@ -146,7 +197,32 @@ function WorkDetail({
           ✕
         </button>
 
-        {banner && !bannerError ? (
+        {embedUrl ? (
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              paddingBottom: '56.25%',
+              height: 0,
+              background: '#000',
+            }}
+          >
+            <iframe
+              src={embedUrl}
+              title={title}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: '100%',
+                border: 0,
+              }}
+            />
+          </div>
+        ) : banner && !bannerError ? (
           <div className="wk-detail-banner">
             <img src={banner} alt={title} onError={() => setBannerError(true)} />
           </div>
@@ -177,7 +253,7 @@ function WorkDetail({
                 {doc.body}
               </ReactMarkdown>
             </div>
-          ) : (
+          ) : !embedUrl ? (
             <>
               <p className="wk-detail-desc">{data.detailPlaceholder}</p>
               <div className="wk-detail-ph-img" aria-hidden="true">
@@ -187,7 +263,7 @@ function WorkDetail({
                 {data.phButtonLabel} <span aria-hidden="true">↗</span>
               </span>
             </>
-          )}
+          ) : null}
 
           {link && (
             <a
